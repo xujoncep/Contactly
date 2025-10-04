@@ -1,0 +1,97 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Dd]eploy/
+[Bb]uild/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.csproj.user
+*.vcxproj.user
+*.userprefs
+*.csproj.user
+*.vbproj.user
+*.fsproj.user
+
+# Visual Studio files
+.vs/
+*.VC.db
+*.VC.VC.opendb
+*.VC.sln.cache
+*.VC.db-shm
+*.VC.db-wal
+*.VC.VC.opendb-shm
+*.VC.VC.opendb-wal
+
+# Visual Studio Code
+.vscode
+
+# ASP.NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET generated files
+Generated_Code/
+
+# Dependencies
+node_modules/
+jspm_packages/
+jspm_config.js
+
+# Environment specific settings
+.env
+.app.config
+*.ini
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# IDE
+*.sw*
+*~
+.idea
+*.iml
+*.iws
+*.idea_modules/
+nbproject/
+nbbuild/
+nbdist/
+nbreleases/
+*.xpi
+*.ins
+*.pyc
+
+# Testing
+*.testresults
+*.trx
+coverage/
+*.d.ts
+
+# Frontend
+dist/
+.angular/
+angular.json.backup
