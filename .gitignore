@@ -34,18 +34,21 @@ bld/
 *.VC.VC.opendb-wal
 
 # Visual Studio Code
-.vscode
+.vscode/
 
 # ASP.NET Core
 project.lock.json
 project.fragment.lock.json
 artifacts/
+**/bin/
+**/obj/
 
 # ASP.NET generated files
 Generated_Code/
 
 # Dependencies
 node_modules/
+**/node_modules/
 jspm_packages/
 jspm_config.js
 
@@ -93,5 +96,15 @@ coverage/
 
 # Frontend
 dist/
+**/dist/
 .angular/
 angular.json.backup
+**/angular.json.backup
+**/package-lock.json
+**/yarn.lock
+**/proxy.conf.json
+
+# IDE and Editor files
+*.swp
+*.swo
+*~

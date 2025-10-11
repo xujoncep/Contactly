@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Contact } from '../models/contact';
 
@@ -7,7 +7,7 @@ import { Contact } from '../models/contact';
   providedIn: 'root'
 })
 export class ContactService {
-  private apiUrl = 'https://localhost:7001/api/Contacts'; // Update this to match your API URL
+  private apiUrl = '/api/Contacts'; // Using relative path for proxy
 
   constructor(private http: HttpClient) { }
 

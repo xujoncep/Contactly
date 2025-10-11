@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "ContactlyApi": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:9198;http://localhost:9199"
+    }
+  }
+}
