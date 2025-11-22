@@ -9,10 +9,10 @@ builder.Services.AddControllers();
 // Add CORS services
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngularApp", 
+    options.AddPolicy("AllowAll",
         policy =>
         {
-            policy.WithOrigins("http://localhost:4200") // Only allow HTTP origin for Angular dev server
+            policy.AllowAnyOrigin()
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -36,7 +36,7 @@ if (app.Environment.IsDevelopment())
 }
 
 // Enable CORS before other middleware
-app.UseCors("AllowAngularApp");
+app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
