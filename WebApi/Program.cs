@@ -31,9 +31,13 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage(); // Better error pages for development
-    app.UseSwagger();
-    app.UseSwaggerUI();
 }
+
+app.UseSwagger();
+app.UseSwaggerUI();
+
+// Redirect root URL to Swagger UI
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 // Enable CORS before other middleware
 app.UseCors("AllowAll");
