@@ -1,26 +1,44 @@
-// In-memory data store
-let contacts = [
-  { id: 1, name: 'John Doe', email: 'john.doe@example.com', phone: '123-456-7890' },
-  { id: 2, name: 'Jane Smith', email: 'jane.smith@example.com', phone: '098-765-4321' },
-];
-let nextId = 3;
+const API_URL = 'https://localhost:9198/api/Contacts';
 
 export const getContacts = async () => {
-  return [...contacts];
+  const response = await fetch(API_URL);
+  return await response.json();
 };
 
 export const createContact = async (contact) => {
-  const newContact = { ...contact, id: nextId++ };
-  contacts.push(newContact);
-  return newContact;
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(contact),
+  });
+  return await response.json();
 };
 
 export const updateContact = async (id, updatedContact) => {
-  contacts = contacts.map(c => c.id === id ? { ...c, ...updatedContact } : c);
-  return updatedContact;
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(updatedContact),
+  });
+  // The API returns 204 No Content on success, so we return the updated contact manually or handle accordingly.
+  // However, the UI expects a return value. Let's return the updatedContact if successful.
+  if (response.ok) {
+      return updatedContact;
+  }
+  throw new Error('Failed to update contact');
 };
 
 export const deleteContact = async (id) => {
-  contacts = contacts.filter(c => c.id !== id);
-  return { id };
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: 'DELETE',
+  });
+  if (response.ok) {
+      return { id };
+  }
+  throw new Error('Failed to delete contact');
 };
+

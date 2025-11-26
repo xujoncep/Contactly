@@ -47,14 +47,37 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Contactly</h1>
-        <button onClick={() => openModal()} className="create-btn">Create Contact</button>
-      </header>
-      <main>
-        <ContactList contacts={contacts} onEdit={openModal} onDelete={handleDelete} />
+    <div className="app-container">
+      <aside className="sidebar">
+        <div className="sidebar-logo">
+          <span>⚡</span> Contactly
+        </div>
+        <nav>
+          <div className="nav-item active">
+            <span>Contacts</span>
+          </div>
+          <div className="nav-item">
+            <span>Teams</span>
+          </div>
+          <div className="nav-item">
+            <span>Settings</span>
+          </div>
+        </nav>
+      </aside>
+
+      <main className="main-content">
+        <header className="header">
+          <h2>All Contacts</h2>
+          <button onClick={() => openModal()} className="btn btn-primary">
+            + New Contact
+          </button>
+        </header>
+
+        <div className="content-area">
+          <ContactList contacts={contacts} onEdit={openModal} onDelete={handleDelete} />
+        </div>
       </main>
+
       {isModalOpen && (
         <ContactForm
           contact={selectedContact}

@@ -21,9 +21,9 @@ builder.Services.AddCors(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Add Entity Framework with In-Memory Database
+// Add Entity Framework with SQLite Database
 builder.Services.AddDbContext<ContactContext>(options =>
-    options.UseInMemoryDatabase("ContactDb"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
@@ -45,5 +45,13 @@ app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+
+// Ensure database is created
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<ContactContext>();
+    context.Database.EnsureCreated();
+}
 
 app.Run();
